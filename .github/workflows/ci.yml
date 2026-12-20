@@ -56,3 +56,13 @@ jobs:
           chmod +x cli/bin/freebuff
           cli/bin/freebuff --version
           bun cli/scripts/smoke-binary.ts cli/bin/freebuff
+
+      - name: Upload Freebuff binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: freebuff-linux-x64
+          path: |
+            cli/bin/freebuff
+            cli/bin/tree-sitter.wasm
+          if-no-files-found: error
+          retention-days: 30
