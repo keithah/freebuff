@@ -9,6 +9,7 @@ name: Public CI
 # packages". Moving it under public-export/root/ is what actually ships it.
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
