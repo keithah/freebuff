@@ -64,6 +64,18 @@ export async function runDeviceBridgeCommand(
   }
 
   const root = path.resolve(parsed.cwd ?? process.cwd())
+  // The Cloud CLI normally sets CODEBUFF_RG_PATH before the SDK runs. The
+  // bridge skips that startup, so extract the embedded ripgrep here first.
+  if (!process.env.CODEBUFF_RG_PATH) {
+    try {
+      const { getRgPath } = await import('../native/ripgrep')
+      process.env.CODEBUFF_RG_PATH = await getRgPath()
+    } catch (error) {
+      process.stderr.write(
+        `freebuff ${DEVICE_BRIDGE_COMMAND}: could not prepare ripgrep: ${error instanceof Error ? error.message : String(error)}\n`,
+      )
+    }
+  }
   const { serveSshDeviceBridge } = await import('@codebuff/sdk')
   await serveSshDeviceBridge({
     root,
