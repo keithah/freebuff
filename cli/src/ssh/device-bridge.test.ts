@@ -14,6 +14,14 @@ describe('device-bridge command arguments', () => {
       isDeviceBridgeInvocation(['bun', 'entry.ts', 'device-bridge', '--stdio']),
     ).toBe(true)
     expect(
+      isDeviceBridgeInvocation([
+        'bun',
+        '/$bunfs/root/freebuff',
+        'device-bridge',
+        '--stdio',
+      ]),
+    ).toBe(true)
+    expect(
       isDeviceBridgeInvocation(['freebuff', '--cwd', 'device-bridge']),
     ).toBe(false)
   })

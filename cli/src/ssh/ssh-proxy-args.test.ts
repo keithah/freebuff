@@ -14,6 +14,15 @@ describe('freebuff ssh arguments', () => {
     expect(
       isSshProxyInvocation(['bun', 'entry.ts', 'ssh', 'devbox', '/srv/app']),
     ).toBe(true)
+    expect(
+      isSshProxyInvocation([
+        'bun',
+        '/$bunfs/root/freebuff',
+        'ssh',
+        'devbox',
+        '/srv/app',
+      ]),
+    ).toBe(true)
     expect(isSshProxyInvocation(['freebuff', '--cwd', 'ssh'])).toBe(false)
   })
 

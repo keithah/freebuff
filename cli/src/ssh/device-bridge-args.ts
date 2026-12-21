@@ -10,10 +10,11 @@ export type DeviceBridgeArgs = {
  * Returns the index just past the command token, or -1 when this is not the
  * device-bridge command.
  *
- * A compiled binary puts the command at argv[1] (`freebuff device-bridge`).
+ * A compiled binary has argv `["bun", "/$bunfs/root/freebuff", "ssh", ...]`.
  * Running from source puts the script at argv[1] and the command at argv[2]
- * (`bun src/entry.ts device-bridge`). Checking the script path keeps
- * `freebuff --cwd device-bridge` from being mistaken for the command.
+ * (`bun src/entry.ts ssh`). Some launchers expose argv without the bun prefix,
+ * so argv[1] may also be the command itself. Checking the script or bunfs path
+ * keeps `freebuff --cwd ssh` from being mistaken for the command.
  */
 export function commandArgsIndex(
   argv: readonly string[],
@@ -21,8 +22,9 @@ export function commandArgsIndex(
 ): number {
   if (argv[1] === command) return 2
   const script = argv[1] ?? ''
-  if (/(?:^|[\\/])entry\.[cm]?[jt]s$/.test(script) && argv[2] === command)
-    return 3
+  const isScript =
+    /(?:^|[\\/])entry\.[cm]?[jt]s$/.test(script) || script.startsWith('/$bunfs/')
+  if (isScript && argv[2] === command) return 3
   return -1
 }
 
